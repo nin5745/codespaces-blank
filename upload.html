@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>upload page</title>
+</head>
+<body>
+    <h1>upload your game?</h1>
+    <div class="upload-container">
+  <!-- Hidden Native Input -->
+  <input type="file" id="real-file-input" hidden="hidden" />
+  
+  <!-- Custom Styled Button -->
+  <button type="button" id="custom-upload-button">
+    <svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+      <polyline points="17 8 12 3 7 8"></polyline>
+      <line x1="12" y1="3" x2="12" y2="15"></line>
+    </svg>
+    Choose File
+  </button>
+  
+  <!-- File Name Display Text -->
+  <span id="file-name-text">No file chosen, yet.</span>
+</div>
+
+<style>
+  /* Container Layout */
+  .upload-container {
+    display: inline-flex;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    gap: 12px;
+  }
+
+  /* Custom Button Styling */
+  #custom-upload-button {
+    padding: 10px 20px;
+    color: #ffffff;
+    background-color: #2563eb;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+    transition: background-color 0.2s ease, transform 0.1s ease;
+  }
+
+  /* Hover State */
+  #custom-upload-button:hover {
+    background-color: #1d4ed8;
+  }
+
+  /* Active/Click State */
+  #custom-upload-button:active {
+    transform: scale(0.98);
+  }
+
+  /* File Name Text Styling */
+  #file-name-text {
+    font-size: 14px;
+    color: #64748b;
+    max-width: 200px;
+    white-width: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>
+
+<script>
+  const realFileBtn = document.getElementById("real-file-input");
+  const customBtn = document.getElementById("custom-upload-button");
+  const customTxt = document.getElementById("file-name-text");
+
+  // Forward the click event from the custom button to the hidden input
+  customBtn.addEventListener("click", function() {
+    realFileBtn.click();
+  });
+
+  // Listen for file changes and update the text display
+  realFileBtn.addEventListener("change", function() {
+    if (realFileBtn.value) {
+      // Extract just the file name from the file path string
+      customTxt.innerHTML = realFileBtn.value.match(/[\/\\]([\w\d\s\.\-\(\)]+)$/)[1];
+    } else {
+      customTxt.innerHTML = "No file chosen, yet.";
+    }
+  });
+</script>
+</body>
+</html>
